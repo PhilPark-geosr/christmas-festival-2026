@@ -83,7 +83,11 @@
     .map-preview { position: relative; }
     .map-target { position: absolute; inset: 0 48px 45px 0; }
     .map-target:focus-visible { outline-offset: -3px; }
-    .map-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin-top: .65rem; }
+    .map-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .map-app { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border-radius: 9px; background: #fff; color: #312e29; box-shadow: 0 2px 7px #41351c18; font-size: .875rem; font-weight: 600; text-decoration: none; }
+    .map-app svg { width: 20px; height: 20px; flex: none; }
+    .map-app:hover, .map-app:focus-visible { background: #fffcf5; box-shadow: 0 2px 9px #41351c30; }
+    .map-app:active { background: #f5efe4; }
     .travel-guide { margin: 2rem 0; text-align: left; }
     .travel-guide dt { border-top: 1px solid var(--rule); padding-top: 1rem; font-weight: 700; }
     .travel-guide dd { margin: .3rem 0 1rem; }
@@ -161,9 +165,9 @@
         <a class="map-target" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%9B%94%EC%A0%95%EB%A1%9C30%EA%B8%B8%2027" target="_blank" rel="noopener" aria-label="네이버 지도로 교회 위치 열기"></a>
       </div>
       <nav class="map-apps" aria-label="지도 앱 선택">
-        <a class="action" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%9B%94%EC%A0%95%EB%A1%9C30%EA%B8%B8%2027">네이버</a>
-        <a class="action" href="https://map.kakao.com/link/to/%EC%98%81%EA%B4%91%EC%9D%98%EB%B3%B5%EC%9D%8C%EA%B5%90%ED%9A%8C,37.534359,126.837484">카카오</a>
-        <a class="action" href="tmap://route?goalname=%EC%98%81%EA%B4%91%EC%9D%98%EB%B3%B5%EC%9D%8C%EA%B5%90%ED%9A%8C&amp;goalx=126.837484&amp;goaly=37.534359">티맵</a>
+        <a class="map-app" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%9B%94%EC%A0%95%EB%A1%9C30%EA%B8%B8%2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#03b75a" d="M2 4h7l6 9V4h7v16h-7l-6-9v9H2z"/></svg><span>네이버</span></a>
+        <a class="map-app" href="https://map.kakao.com/link/to/%EC%98%81%EA%B4%91%EC%9D%98%EB%B3%B5%EC%9D%8C%EA%B5%90%ED%9A%8C,37.534359,126.837484"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#ffe332"/><path fill="#422c21" d="M12 3.5a6.9 6.9 0 0 0-6.9 6.9c0 4.4 6.9 10.6 6.9 10.6s6.9-6.2 6.9-10.6A6.9 6.9 0 0 0 12 3.5Zm0 9.6a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z"/></svg><span>카카오</span></a>
+        <a class="map-app" href="tmap://route?goalname=%EC%98%81%EA%B4%91%EC%9D%98%EB%B3%B5%EC%9D%8C%EA%B5%90%ED%9A%8C&amp;goalx=126.837484&amp;goaly=37.534359"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="route-color" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fc5653"/><stop offset=".45" stop-color="#cf489e"/><stop offset="1" stop-color="#384dee"/></linearGradient></defs><path d="M4 6h16M12 6v13" stroke="url(#route-color)" stroke-width="5.8" stroke-linecap="round" fill="none"/></svg><span>티맵</span></a>
       </nav>
       <dl class="travel-guide">
         <dt>지하철</dt><dd>2·5호선 까치산역 하차 후 교회까지 도보로 이동해 주세요.</dd>

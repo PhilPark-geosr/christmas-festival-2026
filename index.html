@@ -83,6 +83,18 @@
     .performance-meta { margin-top: .25rem; color: var(--muted); font-size: .85rem; line-height: 1.55; }
     .performance-format::before { content: "·"; margin-inline: .15em .35em; }
     .closing { margin-top: 2rem; color: var(--bronze); font-family: var(--serif); font-size: 1.15rem; }
+    .christmas-scenes { background: #f6efe2; }
+    .christmas-scenes > p { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
+    .christmas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: 1.5rem auto 0; max-width: 25rem; }
+    .christmas-photo { aspect-ratio: 1; border: 0; border-radius: 8px; background: #2e3540 url("assets/christmas-gallery.jpg") var(--photo-position, 0% 0%) / 300% 200% no-repeat; }
+    button.christmas-photo { width: 100%; cursor: zoom-in; }
+    .photo-viewer { max-width: 440px; width: calc(100% - 2rem); max-height: calc(100dvh - 2rem); padding: .8rem; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); }
+    .photo-viewer::backdrop { background: #101828dc; }
+    .photo-viewer header, .photo-controls { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
+    .photo-viewer h2 { font-size: 1.15rem; }
+    .photo-viewer .christmas-photo { margin-block: .35rem; touch-action: pan-y; }
+    .photo-viewer button { min-height: 44px; padding-inline: .65rem; border: 0; border-radius: 7px; background: var(--cream); color: var(--ink); cursor: pointer; font-size: .875rem; }
+    .photo-caption { margin: .4rem 0 .65rem; text-align: center; font-size: .875rem; }
     .location h2 { margin-bottom: 1.1rem; }
     address { margin-top: .35rem; color: var(--muted); font-style: normal; }
     .venue-map { display: block; width: 100%; height: 260px; margin: 1.25rem auto 0; border: 1px solid var(--rule); border-radius: 4px; }
@@ -268,6 +280,31 @@
       </ol>
       <p class="closing">모든 영광을 하나님께</p>
     </section>
+    <section class="christmas-scenes" aria-labelledby="christmas-scenes-title">
+      <h2 id="christmas-scenes-title">성탄의 풍경</h2>
+      <p>성탄 분위기를 담은 예시 이미지입니다.</p>
+      <div class="christmas-grid">
+        <button type="button" class="christmas-photo" style="--photo-position: 0% 0%" aria-label="눈 내린 저녁의 예배당 크게 보기" data-caption="눈 내린 저녁의 예배당"></button>
+        <button type="button" class="christmas-photo" style="--photo-position: 50% 0%" aria-label="성탄 트리가 켜진 예배당 크게 보기" data-caption="성탄 트리가 켜진 예배당"></button>
+        <button type="button" class="christmas-photo" style="--photo-position: 100% 0%" aria-label="트리에 반짝이는 금빛 장식 크게 보기" data-caption="트리에 반짝이는 금빛 장식"></button>
+        <button type="button" class="christmas-photo" style="--photo-position: 0% 100%" aria-label="아기 예수 탄생을 담은 성탄 장식 크게 보기" data-caption="아기 예수 탄생을 담은 성탄 장식"></button>
+        <button type="button" class="christmas-photo" style="--photo-position: 50% 100%" aria-label="촛불과 펼쳐진 성경 크게 보기" data-caption="촛불과 펼쳐진 성경"></button>
+        <button type="button" class="christmas-photo" style="--photo-position: 100% 100%" aria-label="금빛 리본으로 꾸민 성탄 리스 크게 보기" data-caption="금빛 리본으로 꾸민 성탄 리스"></button>
+      </div>
+    </section>
+    <dialog class="photo-viewer" aria-labelledby="photo-viewer-title">
+      <header>
+        <h2 id="photo-viewer-title">성탄의 풍경</h2>
+        <form method="dialog"><button type="submit">닫기</button></form>
+      </header>
+      <div class="christmas-photo" role="img"></div>
+      <p class="photo-caption"></p>
+      <div class="photo-controls">
+        <button type="button" class="photo-prev">‹ 이전</button>
+        <span class="photo-counter" role="status"></span>
+        <button type="button" class="photo-next">다음 ›</button>
+      </div>
+    </dialog>
     <section class="location" aria-labelledby="location-title">
       <h2 id="location-title">오시는 길</h2>
       <strong>영광의복음교회</strong>
@@ -376,6 +413,40 @@
       }
       await copyLink();
     });
+
+    const photoButtons = [...document.querySelectorAll('.christmas-grid button')];
+    const viewer = document.querySelector('.photo-viewer');
+    const photo = viewer.querySelector('.christmas-photo');
+    const caption = viewer.querySelector('.photo-caption');
+    const counter = viewer.querySelector('.photo-counter');
+    let photoIndex = 0;
+    let swipeStart;
+    function showPhoto(index) {
+      photoIndex = (index + photoButtons.length) % photoButtons.length;
+      const button = photoButtons[photoIndex];
+      photo.style.setProperty('--photo-position', button.style.getPropertyValue('--photo-position'));
+      photo.setAttribute('aria-label', button.dataset.caption);
+      caption.textContent = button.dataset.caption;
+      counter.textContent = (photoIndex + 1) + ' / ' + photoButtons.length;
+    }
+    photoButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        showPhoto(index);
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('.photo-prev').addEventListener('click', () => showPhoto(photoIndex - 1));
+    viewer.querySelector('.photo-next').addEventListener('click', () => showPhoto(photoIndex + 1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+      if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+    });
+    photo.addEventListener('touchstart', event => { swipeStart = event.touches[0].clientX; }, { passive: true });
+    photo.addEventListener('touchend', event => {
+      const distance = event.changedTouches[0].clientX - swipeStart;
+      if (Math.abs(distance) > 48) showPhoto(photoIndex + (distance < 0 ? 1 : -1));
+      swipeStart = undefined;
+    }, { passive: true });
 
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const observer = new IntersectionObserver(entries => {

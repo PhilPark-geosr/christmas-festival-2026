@@ -71,7 +71,9 @@
     .program-list { list-style: none; padding: 0; margin: 2rem auto 0; max-width: 25rem; text-align: left; border-top: 1px solid var(--rule); }
     .entry { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
     .num { color: var(--bronze); font: 1.125rem/1.5 Georgia, serif; font-variant-numeric: tabular-nums; }
-    .entry strong { display: block; margin-bottom: .25rem; font-size: .875rem; color: var(--bronze); }
+    .performance-title { margin: 0; font-size: clamp(1.13rem, 5vw, 1.35rem); font-weight: 700; line-height: 1.4; letter-spacing: -.025em; overflow-wrap: anywhere; }
+    .performance-meta { margin-top: .25rem; color: var(--muted); font-size: .85rem; line-height: 1.55; }
+    .performance-format::before { content: "·"; margin-inline: .15em .35em; }
     .closing { margin-top: 2rem; color: var(--bronze); font-family: var(--serif); font-size: 1.15rem; }
     .location h2 { margin-bottom: 1.1rem; }
     address { margin-top: .35rem; color: var(--muted); font-style: normal; }
@@ -183,15 +185,70 @@
     <section class="program" aria-labelledby="program-title">
       <h2 id="program-title">성탄축하 순서</h2>
       <ol class="program-list" role="list">
-        <li class="entry"><span class="num" aria-hidden="true">01</span><div><strong>목사님 내외</strong><p>찬양율동 · 왕이 나셨다</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">02</span><div><strong>유초등부</strong><p>그림자극</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">03</span><div><strong>남전도회</strong><p>남성중창 · 거룩한 밤</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">04</span><div><strong>선교사님 내외</strong><p>Joy to the World (영어 찬양 1절)<br>마라나타 캐롤 (한국어 찬양)</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">05</span><div><strong>청년회</strong><p>워십 · 내게 강 같은 평화</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">06</span><div><strong>여전도회</strong><p>시낭송</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">07</span><div><strong>성가대</strong><p>성탄절 칸타타 · 참 빛, 저기 저 별이</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">08</span><div><strong>서지현·김유빈 부부</strong><p>밴드공연 · 빛으로 오신 예수님<br>드럼: 서지현 / 베이스: 김유빈</p></div></li>
-        <li class="entry"><span class="num" aria-hidden="true">09</span><div><strong>청년회</strong><p>아카펠라 합창 · 은혜</p></div></li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3 class="performance-title">왕이 나셨다</h3>
+            <p class="performance-meta">목사님 내외 <span class="performance-format">찬양율동</span></p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3 class="performance-title">그림자극</h3>
+            <p class="performance-meta">유초등부</p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3 class="performance-title">거룩한 밤</h3>
+            <p class="performance-meta">남전도회 <span class="performance-format">남성중창</span></p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3 class="performance-title">Joy to the World<br>마라나타 캐롤</h3>
+            <p class="performance-meta">선교사님 내외 <span class="performance-format">영어 찬양 1절 · 한국어 찬양</span></p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">05</span>
+          <div>
+            <h3 class="performance-title">내게 강 같은 평화</h3>
+            <p class="performance-meta">청년회 <span class="performance-format">워십</span></p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">06</span>
+          <div>
+            <h3 class="performance-title">시낭송</h3>
+            <p class="performance-meta">여전도회</p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">07</span>
+          <div>
+            <h3 class="performance-title">참 빛, 저기 저 별이</h3>
+            <p class="performance-meta">성가대 <span class="performance-format">성탄절 칸타타</span></p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">08</span>
+          <div>
+            <h3 class="performance-title">빛으로 오신 예수님</h3>
+            <p class="performance-meta">서지현·김유빈 부부 <span class="performance-format">밴드공연</span></p>
+            <p class="performance-meta">드럼: 서지현 / 베이스: 김유빈</p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="num" aria-hidden="true">09</span>
+          <div>
+            <h3 class="performance-title">은혜</h3>
+            <p class="performance-meta">청년회 <span class="performance-format">아카펠라 합창</span></p>
+          </div>
+        </li>
       </ol>
       <p class="closing">모든 영광을 하나님께</p>
     </section>

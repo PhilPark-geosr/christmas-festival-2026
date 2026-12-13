@@ -107,18 +107,18 @@
     footer { background: var(--navy); color: var(--gold); text-align: center; padding: 1.7rem 1rem; font-size: .875rem; }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      .cover-title, .cover-details { animation: cover-in 850ms ease-out both; }
-      .cover-details { animation-delay: 110ms; }
+      .cover-title, .cover-date { animation: cover-in 380ms ease-out both; }
+      .cover-date { animation-delay: 65ms; }
       .cover-snow { display: block; position: absolute; inset: 0; pointer-events: none; }
       .cover-snow i { position: absolute; top: -6px; left: var(--x); width: var(--size); height: var(--size); border-radius: 50%; background: #fff7e4; opacity: .46; animation: snowfall var(--time) linear var(--delay) infinite; }
       @keyframes snowfall { to { transform: translate(22px, min(95vh, 750px)); } }
-      .arrived { animation: arrive 620ms cubic-bezier(.2,.7,.3,1); }
+      section h2.arrived:not(:target) { animation: arrive 320ms ease-out; }
       @keyframes cover-in {
-        from { opacity: 0; transform: translateY(9px); filter: blur(4px); }
-        to { opacity: 1; transform: none; filter: none; }
+        from { opacity: .65; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
       }
       @keyframes arrive {
-        from { opacity: .32; transform: translateY(14px); }
+        from { opacity: .72; transform: translateY(5px); }
         to { opacity: 1; transform: none; }
       }
     }
@@ -293,7 +293,7 @@
           observer.unobserve(entry.target);
         }
       }, { threshold: .16 });
-      document.querySelectorAll('section h2, .invitation p, .calendar, .entry, .closing')
+      document.querySelectorAll('section h2')
         .forEach(element => observer.observe(element));
     }
   </script>

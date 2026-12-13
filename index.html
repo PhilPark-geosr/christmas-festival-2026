@@ -79,6 +79,7 @@
     .closing { margin-top: 2rem; color: var(--bronze); font-family: var(--serif); font-size: 1.15rem; }
     .location h2 { margin-bottom: 1.1rem; }
     address { margin-top: .35rem; color: var(--muted); font-style: normal; }
+    .venue-map { display: block; width: 100%; height: 260px; margin: 1.25rem auto 0; border: 1px solid var(--rule); border-radius: 4px; }
     .actions { max-width: 19rem; margin: 1.4rem auto 0; display: grid; gap: .55rem; }
     .action { display: grid; place-items: center; padding: .55rem .8rem; min-height: 48px; color: var(--navy); border: 1px solid #86795e; border-radius: 4px; background: transparent; text-decoration: none; cursor: pointer; }
     .action.primary { background: var(--navy); border-color: var(--navy); color: #fff7e7; outline-color: var(--navy); }
@@ -147,6 +148,8 @@
       <h2 id="location-title">오시는 길</h2>
       <strong>영광의복음교회</strong>
       <address>서울시 강서구 월정로30길 27, 2층</address>
+      <iframe class="venue-map" title="영광의복음교회 위치 지도" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=126.83498%2C37.53288%2C126.83998%2C37.53584&amp;layer=mapnik&amp;marker=37.534359%2C126.837484"></iframe>
       <div class="actions">
         <a class="action" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%9B%94%EC%A0%95%EB%A1%9C30%EA%B8%B8%2027" target="_blank" rel="noopener">네이버 지도에서 보기</a>
         <button class="action primary" id="share" type="button" hidden>초대장 공유하기</button>

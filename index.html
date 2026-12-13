@@ -54,6 +54,7 @@
     .cover-link { display: flex; justify-content: center; align-items: center; gap: .45rem; min-height: 50px; padding: .4rem; border-radius: 10px; color: #fff3d7; text-decoration: none; font-size: .875rem; font-weight: 650; }
     .cover-link svg { width: 17px; height: 17px; flex: none; }
     .cover-link:first-child { background: var(--gold); color: #233248; }
+    .cover-logo { position: absolute; z-index: 2; top: calc(max(.85rem, env(safe-area-inset-top)) + .25rem); left: 1rem; width: 40px; height: 40px; object-fit: contain; object-position: center; }
     .cover-contact { position: absolute; z-index: 2; top: max(.85rem, env(safe-area-inset-top)); right: 1rem; display: flex; gap: .45rem; }
     .cover-contact a { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: .3rem; min-width: 52px; min-height: 50px; padding: .25rem; color: #fff7e7; font-size: .73rem; text-decoration: none; }
     .cover-contact a:hover { text-decoration: underline; }
@@ -148,6 +149,7 @@
 <body>
   <main>
     <header class="cover">
+      <img class="cover-logo" width="40" height="40" alt="영광의복음교회 심볼" src="data:image/png;base64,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">
       <nav class="cover-contact" aria-label="말씀과 문의">
       <a href="https://www.youtube.com/@choi119_ggc/videos" target="_blank" rel="noopener" aria-label="말씀 듣기, 영광의복음교회 유튜브 영상 목록 새 창">
         <span>말씀 듣기</span>
@@ -362,16 +364,18 @@
     }
     copy.hidden = false;
     copy.addEventListener('click', copyLink);
-    if (typeof navigator.share === 'function') {
-      share.hidden = false;
-      share.addEventListener('click', async () => {
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      if (typeof navigator.share === 'function') {
         try {
           await navigator.share({ title: document.title, url });
+          return;
         } catch (error) {
-          if (error.name !== 'AbortError') await copyLink();
+          if (error.name === 'AbortError') return;
         }
-      });
-    }
+      }
+      await copyLink();
+    });
 
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const observer = new IntersectionObserver(entries => {

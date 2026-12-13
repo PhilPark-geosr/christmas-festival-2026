@@ -54,6 +54,7 @@
     .cover-link:first-child { background: var(--gold); color: #1c2d41; }
     .cover-link:hover { text-decoration: underline; }
     .cover-snow { display: none; }
+    .invitation-lines span { display: block; }
     section { padding: 4.75rem clamp(1.2rem, 6vw, 2.6rem); text-align: center; }
     .ornament { display: block; color: var(--bronze); margin-bottom: 1.2rem; font-size: 1.45rem; }
     .invitation p { margin-top: 1.7rem; font-family: var(--serif); line-height: 2.1; }
@@ -107,18 +108,29 @@
     footer { background: var(--navy); color: var(--gold); text-align: center; padding: 1.7rem 1rem; font-size: .875rem; }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      .cover-title, .cover-date { animation: cover-in 380ms ease-out both; }
-      .cover-date { animation-delay: 65ms; }
+      .cover-art { animation: cover-art-in 1250ms cubic-bezier(.2,.7,.3,1) both; }
+      .cover-title, .cover-date, .cover-church, .cover-links { animation: cover-in 780ms cubic-bezier(.2,.7,.3,1) both; }
+      .cover-title { animation-delay: 100ms; }
+      .cover-date { animation-delay: 280ms; }
+      .cover-church { animation-delay: 380ms; }
+      .cover-links { animation-delay: 470ms; }
+      .cover-links:focus-within { animation: none; }
+      @keyframes cover-art-in {
+        from { opacity: .42; transform: scale(1.045); }
+        to { opacity: 1; transform: none; }
+      }
       .cover-snow { display: block; position: absolute; inset: 0; pointer-events: none; }
       .cover-snow i { position: absolute; top: -6px; left: var(--x); width: var(--size); height: var(--size); border-radius: 50%; background: #fff7e4; opacity: .46; animation: snowfall var(--time) linear var(--delay) infinite; }
       @keyframes snowfall { to { transform: translate(22px, min(95vh, 750px)); } }
-      section h2.arrived:not(:target) { animation: arrive 320ms ease-out; }
+      .arrived:not(:target) { animation: arrive 720ms cubic-bezier(.2,.7,.3,1) both; }
+      .invitation-lines.arrived { animation: none; }
+      .invitation-lines.arrived span { animation: arrive 760ms cubic-bezier(.2,.7,.3,1) var(--reveal-delay) both; }
       @keyframes cover-in {
-        from { opacity: .65; transform: translateY(6px); }
-        to { opacity: 1; transform: none; }
+        from { opacity: .2; transform: translateY(18px); filter: blur(4px); }
+        to { opacity: 1; transform: none; filter: none; }
       }
       @keyframes arrive {
-        from { opacity: .72; transform: translateY(5px); }
+        from { opacity: .18; transform: translateY(26px); }
         to { opacity: 1; transform: none; }
       }
     }
@@ -155,7 +167,12 @@
     <section class="invitation" id="invitation" aria-labelledby="invitation-title">
       <span class="ornament" aria-hidden="true">✧</span>
       <h2 id="invitation-title">성탄의 기쁨에 초대합니다</h2>
-      <p>우리에게 빛으로 오신 예수님.<br>그 사랑과 은혜를 기억하며<br>함께 기쁨을 나누는 성탄축하의 자리에<br>여러분을 초대합니다.</p>
+      <p class="invitation-lines">
+        <span style="--reveal-delay: 0ms">우리에게 빛으로 오신 예수님.</span>
+        <span style="--reveal-delay: 115ms">그 사랑과 은혜를 기억하며</span>
+        <span style="--reveal-delay: 230ms">함께 기쁨을 나누는 성탄축하의 자리에</span>
+        <span style="--reveal-delay: 345ms">여러분을 초대합니다.</span>
+      </p>
       <p class="verse">지극히 높은 곳에서는 하나님께 영광이요<br>땅에서는 하나님이 기뻐하신 사람들 중에 평화로다<small>누가복음 2:14</small></p>
     </section>
     <section class="calendar-section" aria-labelledby="calendar-title">
@@ -292,8 +309,8 @@
           entry.target.classList.add('arrived');
           observer.unobserve(entry.target);
         }
-      }, { threshold: .16 });
-      document.querySelectorAll('section h2')
+      }, { rootMargin: '0px 0px -5% 0px', threshold: .08 });
+      document.querySelectorAll('section h2, .invitation-lines, .verse, .calendar, .entry')
         .forEach(element => observer.observe(element));
     }
   </script>

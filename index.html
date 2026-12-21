@@ -95,13 +95,17 @@
     .christmas-scenes { background: #f6efe2; }
     .christmas-scenes > p { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
     .christmas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: 1.5rem auto 0; max-width: 25rem; }
-    .christmas-photo { aspect-ratio: 1; border: 0; border-radius: 8px; background: #2e3540 url("assets/christmas-gallery.jpg") var(--photo-position, 0% 0%) / 300% 200% no-repeat; }
-    button.christmas-photo { width: 100%; cursor: zoom-in; }
+    .christmas-photo { display: block; border: 0; border-radius: 8px; background: #2e3540; }
+    button.christmas-photo { width: 100%; padding: 0; overflow: hidden; cursor: zoom-in; aspect-ratio: 16 / 9; }
+    button.christmas-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .christmas-grid .photo-feature { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+    .christmas-grid .photo-audience { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .photo-audience img { object-position: center 44%; }
     .photo-viewer { max-width: 440px; width: calc(100% - 2rem); max-height: calc(100dvh - 2rem); padding: .8rem; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); }
     .photo-viewer::backdrop { background: #101828dc; }
     .photo-viewer header, .photo-controls { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
     .photo-viewer h2 { font-size: 1.15rem; }
-    .photo-viewer .christmas-photo { margin-block: .35rem; touch-action: pan-y; }
+    .photo-viewer .christmas-photo { width: 100%; height: auto; max-height: 62vh; max-height: 62dvh; object-fit: contain; background: transparent; margin-block: .35rem; touch-action: pan-y; }
     .photo-viewer button { min-height: 44px; padding-inline: .65rem; border: 0; border-radius: 7px; background: var(--cream); color: var(--ink); cursor: pointer; font-size: .875rem; }
     .photo-caption { margin: .4rem 0 .65rem; text-align: center; font-size: .875rem; }
     .location h2 { margin-bottom: 1.1rem; }
@@ -319,14 +323,13 @@
     </section>
     <section class="christmas-scenes" aria-labelledby="christmas-scenes-title">
       <h2 id="christmas-scenes-title">성탄의 풍경</h2>
-      <p>성탄 분위기를 담은 예시 이미지입니다.</p>
       <div class="christmas-grid">
-        <button type="button" class="christmas-photo" style="--photo-position: 0% 0%" aria-label="눈 내린 저녁의 예배당 크게 보기" data-caption="눈 내린 저녁의 예배당"></button>
-        <button type="button" class="christmas-photo" style="--photo-position: 50% 0%" aria-label="성탄 트리가 켜진 예배당 크게 보기" data-caption="성탄 트리가 켜진 예배당"></button>
-        <button type="button" class="christmas-photo" style="--photo-position: 100% 0%" aria-label="트리에 반짝이는 금빛 장식 크게 보기" data-caption="트리에 반짝이는 금빛 장식"></button>
-        <button type="button" class="christmas-photo" style="--photo-position: 0% 100%" aria-label="아기 예수 탄생을 담은 성탄 장식 크게 보기" data-caption="아기 예수 탄생을 담은 성탄 장식"></button>
-        <button type="button" class="christmas-photo" style="--photo-position: 50% 100%" aria-label="촛불과 펼쳐진 성경 크게 보기" data-caption="촛불과 펼쳐진 성경"></button>
-        <button type="button" class="christmas-photo" style="--photo-position: 100% 100%" aria-label="금빛 리본으로 꾸민 성탄 리스 크게 보기" data-caption="금빛 리본으로 꾸민 성탄 리스"></button>
+        <button type="button" class="christmas-photo photo-feature" aria-label="함께한 성탄의 추억 크게 보기" data-caption="함께한 성탄의 추억"><img src="assets/gallery-group.webp" alt="" width="1536" height="1152" loading="lazy" decoding="async"></button>
+        <button type="button" class="christmas-photo" aria-label="무대를 기다리는 아이들 크게 보기" data-caption="무대를 기다리는 아이들"><img src="assets/gallery-children-backstage.webp" alt="" width="1536" height="864" loading="lazy" decoding="async"></button>
+        <button type="button" class="christmas-photo" aria-label="아이들의 성탄 무대 크게 보기" data-caption="아이들의 성탄 무대"><img src="assets/gallery-child-performance.webp" alt="" width="1536" height="864" loading="lazy" decoding="async"></button>
+        <button type="button" class="christmas-photo" aria-label="기쁨 가득한 성탄 공연 크게 보기" data-caption="기쁨 가득한 성탄 공연"><img src="assets/gallery-colorful-performance.webp" alt="" width="1536" height="864" loading="lazy" decoding="async"></button>
+        <button type="button" class="christmas-photo" aria-label="빛으로 함께한 공연 크게 보기" data-caption="빛으로 함께한 공연"><img src="assets/gallery-glow-performance.webp" alt="" width="1536" height="864" loading="lazy" decoding="async"></button>
+        <button type="button" class="christmas-photo photo-audience" aria-label="함께 웃고 즐기는 성도들 크게 보기" data-caption="함께 웃고 즐기는 성도들"><img src="assets/gallery-audience.webp" alt="" width="709" height="1536" loading="lazy" decoding="async"></button>
       </div>
     </section>
     <dialog class="photo-viewer" aria-labelledby="photo-viewer-title">
@@ -334,7 +337,7 @@
         <h2 id="photo-viewer-title">성탄의 풍경</h2>
         <form method="dialog"><button type="submit">닫기</button></form>
       </header>
-      <div class="christmas-photo" role="img"></div>
+      <img class="christmas-photo" alt="">
       <p class="photo-caption"></p>
       <div class="photo-controls">
         <button type="button" class="photo-prev">‹ 이전</button>
@@ -461,8 +464,8 @@
     function showPhoto(index) {
       photoIndex = (index + photoButtons.length) % photoButtons.length;
       const button = photoButtons[photoIndex];
-      photo.style.setProperty('--photo-position', button.style.getPropertyValue('--photo-position'));
-      photo.setAttribute('aria-label', button.dataset.caption);
+      photo.src = button.querySelector('img').src;
+      photo.alt = button.dataset.caption;
       caption.textContent = button.dataset.caption;
       counter.textContent = (photoIndex + 1) + ' / ' + photoButtons.length;
     }
